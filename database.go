@@ -20,3 +20,19 @@ func conectarBanco() {
 	}
 	log.Println("Banco funfando")
 }
+func criarTabela() {
+	query := `
+	CREATE TABLE IF NOT EXISTS contatos (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		nome TEXT NOT NULL,
+		idade INTEGER NOT NULL,
+		cidade TEXT NOT NULL,
+		altura REAL NOT NULL
+	);
+	`
+	_, err := db.Exec(query)
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Println("Tabela funfando")
+}
